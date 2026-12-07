@@ -33,6 +33,10 @@ import requests
 
 _LOGGER = logging.getLogger(__name__)
 
+# Seconds to wait for Warmup to respond. Without a timeout, a stalled
+# connection blocks the request, and every update after it, indefinitely.
+REQUEST_TIMEOUT = 30
+
 RUN_MODE = {
     0: "off",
     1: "prog",
@@ -121,7 +125,10 @@ class Warmup4IE:
 
         try:
             response = requests.post(
-                url=self.LOGIN_URL, headers=self._v2_headers(), json=body
+                url=self.LOGIN_URL,
+                headers=self._v2_headers(),
+                json=body,
+                timeout=REQUEST_TIMEOUT,
             )
         except requests.RequestException as err:
             _LOGGER.warning(
@@ -164,7 +171,10 @@ class Warmup4IE:
         }
 
         response = requests.post(
-            url=self.TOKEN_URL, headers=self._v1_headers(), json=body
+            url=self.TOKEN_URL,
+            headers=self._v1_headers(),
+            json=body,
+            timeout=REQUEST_TIMEOUT,
         )
         # check if request was accepted and if request was successful
         if (
@@ -187,7 +197,10 @@ class Warmup4IE:
             "request": {"method": "getLocations"},
         }
         response = requests.post(
-            url=self.TOKEN_URL, headers=self._v1_headers(), json=body
+            url=self.TOKEN_URL,
+            headers=self._v1_headers(),
+            json=body,
+            timeout=REQUEST_TIMEOUT,
         )
         # check if request was accepted and if request was successful
         if (
@@ -296,7 +309,9 @@ class Warmup4IE:
             "}  "
             "} "
         }
-        response = requests.post(url=self.URL, headers=self._v2_headers(), json=body)
+        response = requests.post(
+            url=self.URL, headers=self._v2_headers(), json=body, timeout=REQUEST_TIMEOUT
+        )
         # check if request was accepted and if request was successful
         if response.status_code != 200 or response.json()["status"] != "success":
             _LOGGER.error("updating new room failed, %s", response)
@@ -352,7 +367,10 @@ class Warmup4IE:
         }
 
         response = requests.post(
-            url=self.TOKEN_URL, headers=self._v1_headers(), json=body
+            url=self.TOKEN_URL,
+            headers=self._v1_headers(),
+            json=body,
+            timeout=REQUEST_TIMEOUT,
         )
         # check if request was accepted and if request was successful
         if (
@@ -387,7 +405,10 @@ class Warmup4IE:
             },
         }
         response = requests.post(
-            url=self.TOKEN_URL, headers=self._v1_headers(), json=body
+            url=self.TOKEN_URL,
+            headers=self._v1_headers(),
+            json=body,
+            timeout=REQUEST_TIMEOUT,
         )
         # check if request was accepted and if request was successful
         if (
@@ -418,7 +439,10 @@ class Warmup4IE:
             body["request"]["fixed"] = {"fixedTemp": f"{int(temperature * 10):03d}"}
 
         response = requests.post(
-            url=self.TOKEN_URL, headers=self._v1_headers(), json=body
+            url=self.TOKEN_URL,
+            headers=self._v1_headers(),
+            json=body,
+            timeout=REQUEST_TIMEOUT,
         )
         # check if request was accepted and if request was successful
         if (

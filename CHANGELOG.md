@@ -14,6 +14,10 @@ are based on date using format YYYY.M.D (no leading zeroes)
 
 Recent features from development that have not been formally released yet:
 
+### Fixed
+
+* Requests to Warmup time out after 30 seconds. Before, a connection that stalled could stop all updates until Home Assistant was restarted
+
 ## 2026.11.26 release
 
 ### Added

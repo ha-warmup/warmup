@@ -85,6 +85,7 @@ class TestV2LoginSuccess:
         assert headers["api-token"] == warmup4ie.Warmup4IE.APP_TOKEN
         # no token yet at login time
         assert headers["warmup-authorization"] == ""
+        assert kwargs["timeout"] == warmup4ie.REQUEST_TIMEOUT
 
 
 class TestV2LoginWrongCredentials:
@@ -182,3 +183,4 @@ class TestGraphQLHeaders:
         assert headers["user-agent"] == "WARMUP_API"
         assert headers["api-token"] == warmup4ie.Warmup4IE.APP_TOKEN
         assert headers["warmup-authorization"] == "my-access-token"
+        assert kwargs["timeout"] == warmup4ie.REQUEST_TIMEOUT
